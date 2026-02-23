@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+interview_ai.db
+ml/artifacts/
+data/uploads/
+postgres_data/

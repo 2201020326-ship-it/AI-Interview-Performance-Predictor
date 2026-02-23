@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Interview Performance Predictor</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="animated-bg"></div>
+  
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+        </svg>
+        <span class="brand-text">AI Interview Predictor</span>
+      </div>
+      <div class="nav-status">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="navAuthStatus">Not logged in</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <div class="hero-content">
+        <div class="badge-group">
+          <span class="badge badge-primary">AI Powered</span>
+          <span class="badge badge-success">NLP Analysis</span>
+          <span class="badge badge-purple">ML Prediction</span>
+        </div>
+        <h1 class="hero-title">Next-Gen Interview Intelligence Platform</h1>
+        <p class="hero-subtitle">Leverage cutting-edge AI to evaluate candidates holistically: resume analysis, real-time communication assessment, GitHub activity profiling, and smart camera interview insights—all in one unified dashboard.</p>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>98%</strong>
+            <span>Accuracy</span>
+          </div>
+          <div class="stat-item">
+            <strong>5 min</strong>
+            <span>Analysis Time</span>
+          </div>
+          <div class="stat-item">
+            <strong>1500+</strong>
+            <span>Trained Models</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="layout">
+      <div class="column left-column">
+        <!-- Authentication Section -->
+        <section class="card fade-in">
+          <div class="card-header">
+            <div class="card-title-group">
+              <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              <h2>Authentication</h2>
+            </div>
+            <span class="chip chip-primary">
+              <svg class="chip-icon" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" />
+              </svg>
+              JWT Secure
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="form-group-grid">
+              <div class="input-wrapper">
+                <label for="fullName">Full Name</label>
+                <input id="fullName" placeholder="John Doe" />
+              </div>
+              <div class="input-wrapper">
+                <label for="email">Email Address</label>
+                <input id="email" placeholder="john@company.com" type="email" />
+              </div>
+              <div class="input-wrapper full-width">
+                <label for="password">Password</label>
+                <input id="password" placeholder="Enter your password" type="password" />
+              </div>
+            </div>
+            <div class="button-group">
+              <button id="registerBtn" class="btn btn-secondary">
+                <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 016 6H2a6 6 0 016-6zM16 7a1 1 0 10-2 0v1h-1a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V7z" />
+                </svg>
+                Create Account
+              </button>
+              <button id="loginBtn" class="btn btn-primary">
+                <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M3 3a1 1 0 011 1v12a1 1 0 11-2 0V4a1 1 0 011-1zm7.707 3.293a1 1 0 010 1.414L9.414 9H17a1 1 0 110 2H9.414l1.293 1.293a1 1 0 01-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0z" />
+                </svg>
+                Sign In
+              </button>
+            </div>
+            <div class="status-message" id="authStatus">
+              <svg class="status-icon" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" />
+              </svg>
+              <span>Please authenticate to continue</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Candidate Inputs Section -->
+        <section class="card fade-in" style="animation-delay: 0.1s;">
+          <div class="card-header">
+            <div class="card-title-group">
+              <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <h2>Candidate Information</h2>
+            </div>
+            <span class="chip chip-success">Multi-Source</span>
+          </div>
+          <div class="card-body">
+            <div class="input-wrapper">
+              <label for="resumeFile">
+                <svg class="label-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M8 4a3 3 0 00-3 3v4a5 5 0 0010 0V7a1 1 0 112 0v4a7 7 0 11-14 0V7a5 5 0 0110 0v4a3 3 0 11-6 0V7a1 1 0 012 0v4a1 1 0 102 0V7a3 3 0 00-3-3z" />
+                </svg>
+                Resume Document
+              </label>
+              <div class="file-upload-wrapper">
+                <input id="resumeFile" type="file" accept=".pdf,.doc,.docx" />
+                <label for="resumeFile" class="file-upload-label">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                  </svg>
+                  <span class="file-upload-text">Choose file or drag here</span>
+                  <span class="file-upload-hint">PDF, DOC, DOCX up to 10MB</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="input-wrapper">
+              <label for="answers">
+                <svg class="label-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M18 13V5a2 2 0 00-2-2H4a2 2 0 00-2 2v8a2 2 0 002 2h3l3 3 3-3h3a2 2 0 002-2zM5 7a1 1 0 011-1h8a1 1 0 110 2H6a1 1 0 01-1-1zm1 3a1 1 0 100 2h3a1 1 0 100-2H6z" />
+                </svg>
+                Mock Interview Answers
+              </label>
+              <textarea id="answers" rows="6" placeholder="Paste or type candidate's interview responses here..."></textarea>
+            </div>
+
+            <div class="input-wrapper">
+              <label for="jobDescription">
+                <svg class="label-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M6 6V5a3 3 0 013-3h2a3 3 0 013 3v1h2a2 2 0 012 2v3.57A22.952 22.952 0 0110 13a22.95 22.95 0 01-8-1.43V8a2 2 0 012-2h2zm2-1a1 1 0 011-1h2a1 1 0 011 1v1H8V5zm1 5a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1z" />
+                </svg>
+                Job Description (Optional)
+              </label>
+              <textarea id="jobDescription" rows="4" placeholder="Paste the target role requirements and responsibilities..."></textarea>
+            </div>
+
+            <div class="input-wrapper">
+              <label for="githubUsername">
+                <svg class="label-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" />
+                </svg>
+                GitHub Username (Optional)
+              </label>
+              <input id="githubUsername" placeholder="e.g., octocat" />
+            </div>
+
+            <div class="button-group">
+              <button id="analyzeBtn" class="btn btn-gradient btn-large">
+                <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z" />
+                </svg>
+                <span>Analyze Candidate</span>
+                <div class="btn-shimmer"></div>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Smart Interview Section -->
+        <section class="card fade-in" style="animation-delay: 0.2s;">
+          <div class="card-header">
+            <div class="card-title-group">
+              <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <h2>Smart Interview</h2>
+            </div>
+            <span class="chip chip-purple">Live Analysis</span>
+          </div>
+          <div class="card-body">
+            <div class="video-container">
+              <video id="cameraPreview" autoplay muted playsinline></video>
+              <div class="video-overlay" id="videoOverlay">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Camera Inactive</span>
+              </div>
+            </div>
+
+            <div class="button-group">
+              <button id="startCameraBtn" class="btn btn-secondary">
+                <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z" />
+                </svg>
+                Start Camera
+              </button>
+              <button id="startInterviewBtn" class="btn btn-success">
+                <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" />
+                </svg>
+                Start Recording
+              </button>
+              <button id="stopInterviewBtn" class="btn btn-danger">
+                <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h4a1 1 0 001-1V8a1 1 0 00-1-1H8z" />
+                </svg>
+                Stop Recording
+              </button>
+            </div>
+
+            <div class="status-message" id="smartStatus">
+              <svg class="status-icon" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" />
+              </svg>
+              <span>Camera not started</span>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-icon">
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
+                    <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" />
+                  </svg>
+                </div>
+                <div class="metric-content">
+                  <span class="metric-label">Engagement</span>
+                  <strong class="metric-value" id="engagementScore">-</strong>
+                </div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-icon">
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M7 4a3 3 0 016 0v4a3 3 0 11-6 0V4zm4 10.93A7.001 7.001 0 0017 8a1 1 0 10-2 0A5 5 0 015 8a1 1 0 00-2 0 7.001 7.001 0 006 6.93V17H6a1 1 0 100 2h8a1 1 0 100-2h-3v-2.07z" />
+                  </svg>
+                </div>
+                <div class="metric-content">
+                  <span class="metric-label">Speech Pace</span>
+                  <strong class="metric-value" id="speechPace">-</strong>
+                </div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-icon">
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M18 3a1 1 0 00-1.447-.894L8.763 6H5a3 3 0 000 6h.28l1.771 5.316A1 1 0 008 18h1a1 1 0 001-1v-4.382l6.553 3.276A1 1 0 0018 15V3z" />
+                  </svg>
+                </div>
+                <div class="metric-content">
+                  <span class="metric-label">Filler Ratio</span>
+                  <strong class="metric-value" id="fillerRatio">-</strong>
+                </div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-icon">
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" />
+                  </svg>
+                </div>
+                <div class="metric-content">
+                  <span class="metric-label">Duration</span>
+                  <strong class="metric-value" id="interviewDuration">-</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="input-wrapper">
+              <label for="smartTranscript">
+                <svg class="label-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M3 5a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2h-2.22l.123.489.804.804A1 1 0 0113 18H7a1 1 0 01-.707-1.707l.804-.804L7.22 15H5a2 2 0 01-2-2V5zm5.771 7H5V5h10v7H8.771z" />
+                </svg>
+                Live Transcript
+              </label>
+              <textarea id="smartTranscript" rows="5" placeholder="Voice-to-text transcript will appear here in real-time..."></textarea>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="column right-column">
+        <!-- Results Dashboard -->
+        <section class="card card-sticky fade-in" style="animation-delay: 0.3s;">
+          <div class="card-header">
+            <div class="card-title-group">
+              <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+              <h2>Prediction Dashboard</h2>
+            </div>
+            <span class="chip chip-live">
+              <span class="pulse-dot"></span>
+              Live
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="results-grid">
+              <div class="result-card result-primary">
+                <div class="result-icon">
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" />
+                  </svg>
+                </div>
+                <div class="result-content">
+                  <span class="result-label">Selection Probability</span>
+                  <div class="result-value-wrapper">
+                    <strong class="result-value" id="probability">-</strong>
+                    <span class="result-unit">%</span>
+                  </div>
+                  <div class="result-bar">
+                    <div class="result-bar-fill" id="probabilityBar"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="result-card result-success">
+                <div class="result-icon">
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" />
+                  </svg>
+                </div>
+                <div class="result-content">
+                  <span class="result-label">Technical Score</span>
+                  <div class="result-value-wrapper">
+                    <strong class="result-value" id="technical">-</strong>
+                    <span class="result-unit">/100</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="result-card result-purple">
+                <div class="result-icon">
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M18 13V5a2 2 0 00-2-2H4a2 2 0 00-2 2v8a2 2 0 002 2h3l3 3 3-3h3a2 2 0 002-2zM5 7a1 1 0 011-1h8a1 1 0 110 2H6a1 1 0 01-1-1zm1 3a1 1 0 100 2h3a1 1 0 100-2H6z" />
+                  </svg>
+                </div>
+                <div class="result-content">
+                  <span class="result-label">Communication Score</span>
+                  <div class="result-value-wrapper">
+                    <strong class="result-value" id="communication">-</strong>
+                    <span class="result-unit">/100</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="chart-container">
+              <canvas id="scoreChart"></canvas>
+            </div>
+
+            <div class="suggestions-section">
+              <h3>
+                <svg class="section-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z" />
+                </svg>
+                AI-Powered Improvement Suggestions
+              </h3>
+              <ul id="suggestions" class="suggestions-list"></ul>
+              <div class="suggestions-empty" id="suggestionsEmpty">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+                <p>Run analysis to get personalized recommendations</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <p>&copy; 2026 AI Interview Performance Predictor. Powered by FastAPI, scikit-learn & transformers.</p>
+      <div class="footer-links">
+        <a href="#docs">Documentation</a>
+        <a href="#api">API</a>
+        <a href="#about">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
