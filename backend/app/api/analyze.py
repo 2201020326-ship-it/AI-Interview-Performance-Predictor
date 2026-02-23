@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from sqlalchemy.orm import Session
 
 from backend.app.api.deps import get_current_user
@@ -23,17 +23,21 @@ UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 @router.post("/analyze", response_model=ReportResponse)
 async def analyze_candidate(
-    answers_text: str,
-    github_username: str | None = None,
-    job_description: str | None = None,
-    camera_engagement_score: float | None = None,
-    speech_pace_wpm: float | None = None,
-    filler_word_ratio: float | None = None,
-    response_duration_sec: float | None = None,
+    answers_text: str = Form(...),
+    github_username: str = Form(""),
+    job_description: str = Form(""),
+    camera_engagement_score: float | None = Form(None),
+    speech_pace_wpm: float | None = Form(None),
+    filler_word_ratio: float | None = Form(None),
+    response_duration_sec: float | None = Form(None),
     resume_file: UploadFile = File(...),
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
+    # Convert empty strings to None for optional fields
+    github_username = github_username if github_username else None
+    job_description = job_description if job_description else None
+    
     if not resume_file.filename:
         raise HTTPException(status_code=400, detail="Resume file is required")
 
